@@ -6,6 +6,8 @@
 
 [Open full-page UniqueChat](https://unique50101-uniquechat.static.hf.space/index.html) · [Duplicate the Space](https://huggingface.co/spaces/unique50101/UniqueChat) · [Python interface documentation](https://github.com/Unique50101/unique-interface#readme)
 
+[Share feedback on the browser demo](https://huggingface.co/spaces/unique50101/UniqueChat/discussions/1), especially on first model load.
+
 Press Enter to send. The full-page composer supports Shift+Enter for a new line. The public Space runs the starter model in each visitor's browser. Duplicate the Space and choose Private for restricted access. In the notebook, use `%pip -q install --upgrade unique-interface` to get the compact chat interface.
 
 ## Run the notebook
