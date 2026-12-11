@@ -72,12 +72,12 @@ From a terminal, use `uniquechat` or `uniquechat --offline HuggingFaceTB/SmolLM2
 
 ## Maintainer release
 
-Register a pending PyPI Trusted Publisher for project `uniquechat`, owner `Unique50101`, repository `uniquechat`, workflow `release.yml`, environment `pypi`. Push a version tag matching the package metadata, such as `v0.1.0`. The workflow builds the wheel and source archive, installs the wheel, generates a reply with both starter models using cached weights, uploads to PyPI, and attaches the distributions to a GitHub Release. Manual workflow runs verify the package without publishing.
+In PyPI, register or update the Trusted Publisher for `uniquechat` to use GitHub owner `uniqueopensource`, repository `uniquechat`, workflow `release.yml`, and environment `pypi`. Push a version tag matching the package metadata, such as `v0.1.0`. The workflow builds the wheel and source archive, installs the wheel, generates a reply with both starter models using cached weights, uploads to PyPI, and attaches the distributions to a GitHub Release. Manual workflow runs verify the package without publishing.
 
 ## Run the GitHub Packages container
 
 Run this command and open `http://127.0.0.1:7860` in Chrome. The named volume keeps downloaded models between runs.
 
 ```shell
-docker run --rm -p 127.0.0.1:7860:7860 -v uniquechat-models:/cache ghcr.io/unique50101/uniquechat:0.1.0
+docker run --rm -p 127.0.0.1:7860:7860 -v uniquechat-models:/cache ghcr.io/uniqueopensource/uniquechat:0.1.0
 ```
