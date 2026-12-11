@@ -1,10 +1,10 @@
 # uniquechat
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Unique50101/uniquechat/blob/main/UniqueChat.ipynb) [![Launch Jupyter](https://img.shields.io/badge/Jupyter-launch-F37626?logo=jupyter&logoColor=white)](https://mybinder.org/v2/gh/Unique50101/uniquechat/main?urlpath=lab%2Ftree%2FUniqueChat.ipynb) [![Open in VS Code](https://img.shields.io/badge/VS_Code-open-007ACC)](https://vscode.dev/github/Unique50101/uniquechat/blob/main/UniqueChat.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb) [![Launch Jupyter](https://img.shields.io/badge/Jupyter-launch-F37626?logo=jupyter&logoColor=white)](https://mybinder.org/v2/gh/uniqueopensource/uniquechat/main?urlpath=lab%2Ftree%2FUniqueChat.ipynb) [![Open in VS Code](https://img.shields.io/badge/VS_Code-open-007ACC)](https://vscode.dev/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb)
 
 ## Full-page chat and sharing
 
-[Open full-page UniqueChat](https://unique50101-uniquechat.static.hf.space/index.html) · [Duplicate the Space](https://huggingface.co/spaces/unique50101/UniqueChat) · [Python interface documentation](https://github.com/Unique50101/unique-interface#readme)
+[Open full-page UniqueChat](https://unique50101-uniquechat.static.hf.space/index.html) · [Duplicate the Space](https://huggingface.co/spaces/unique50101/UniqueChat) · [Python interface documentation](https://github.com/uniqueopensource/unique-interface#readme)
 
 [Share feedback on the browser demo](https://huggingface.co/spaces/unique50101/UniqueChat/discussions/1), especially on first model load.
 
@@ -12,7 +12,7 @@ Press Enter to send. The full-page composer supports Shift+Enter for a new line.
 
 ## Run the notebook
 
-Open the notebook and run all cells. Once the model loads, type into the black-and-white Unique chat panel. Send, retry the last reply, or clear the conversation. The first model download needs internet. The Jupyter badge launches Binder, a public hosted service. For local files, download [UniqueChat.ipynb](https://raw.githubusercontent.com/Unique50101/uniquechat/main/UniqueChat.ipynb) and open it in local JupyterLab. The VS Code badge opens the notebook editor. Select a Python kernel or open the notebook in desktop VS Code to execute it.
+Open the notebook and run all cells. Once the model loads, type into the black-and-white Unique chat panel. Send, retry the last reply, or clear the conversation. The first model download needs internet. The Jupyter badge launches Binder, a public hosted service. For local files, download [UniqueChat.ipynb](https://raw.githubusercontent.com/uniqueopensource/uniquechat/main/UniqueChat.ipynb) and open it in local JupyterLab. The VS Code badge opens the notebook editor. Select a Python kernel or open the notebook in desktop VS Code to execute it.
 
 Install the notebook extra with `python -m pip install "uniquechat[notebook]"`. In a Python notebook, run:
 
@@ -22,11 +22,11 @@ from uniquechat.notebook import launch_chat
 panel = launch_chat()
 ```
 
-The interface is provided by [Unique Interface](https://github.com/Unique50101/unique-interface). The original [cell-based example](https://github.com/Unique50101/uniquechat/blob/main/Quickstart.ipynb) is also available.
+The interface is provided by [Unique Interface](https://github.com/uniqueopensource/unique-interface). The original [cell-based example](https://github.com/uniqueopensource/uniquechat/blob/main/Quickstart.ipynb) is also available.
 
 Choose a Hugging Face model in your browser, attach a file, and chat on your computer. **Once the package and model files are downloaded, the AI can work without internet.**
 
-![Illustrated walkthrough of running the Python script, selecting a model, loading it, and chatting locally](https://raw.githubusercontent.com/Unique50101/uniquechat/main/docs/quickstart.gif)
+![Illustrated walkthrough of running the Python script, selecting a model, loading it, and chatting locally](https://raw.githubusercontent.com/uniqueopensource/uniquechat/main/docs/quickstart.gif)
 
 The animation illustrates the interaction with an example reply. An offline copy is included in `docs/quickstart.gif`.
 
