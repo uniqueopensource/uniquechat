@@ -1,0 +1,95 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UniqueChat</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#101010;color:#eee;font:15px/1.55 system-ui,sans-serif}main{max-width:800px;height:100dvh;margin:auto;display:grid;grid-template-columns:144px minmax(0,1fr);border-inline:1px solid #333}aside{background:#171717;padding:12px 8px;overflow:auto}header{display:flex;align-items:center;gap:6px;font-weight:650}header img{width:46px;height:46px;object-fit:contain}button{background:#252525;color:#eee;border:1px solid #444;padding:7px 11px;border-radius:8px;cursor:pointer}button:disabled{opacity:.45;cursor:default}aside button{display:block;width:100%;margin:7px 0;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.selected{border-color:#bbb}section{min-width:0;padding:12px;display:grid;grid-template-rows:auto 1fr auto auto;gap:10px}h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;padding:6px;border-bottom:1px solid #303030}#log{overflow:auto}.msg{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}.user{margin-left:auto;background:#303030;border-radius:16px;padding:8px 12px;width:fit-content;max-width:83%}.assistant{padding:5px 0}form{display:flex;align-items:center;gap:6px;padding:8px;background:#222;border-radius:15px}textarea{background:none;border:0;color:#fff;resize:vertical;min-width:0;flex:1;font:inherit}form button{color:#111;background:#fff}footer{display:flex;gap:7px;align-items:center;flex-wrap:wrap}#status{color:#bbb;font-size:13px}@media(max-width:580px){main{grid-template-columns:98px minmax(0,1fr)}aside,section{padding:6px}header span{display:none}}
+#model-picker{border:1px solid #ddd;border-radius:12px;padding:14px;margin-bottom:10px}#model-picker label{display:block;font-weight:650;font-size:.87rem;margin-bottom:4px}.model-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-bottom:8px}#model-picker input,#model-picker select{min-width:0;width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;font:inherit;color:inherit;background:#fff}#model-picker .model-select{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}#model-status{display:block;font-size:.82rem;color:#555;margin-top:6px;overflow-wrap:anywhere}@media(max-width:560px){#model-picker .model-select{grid-template-columns:1fr}}
+</style></head><body><main><aside><header><img alt="Unique" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAX/UlEQVR42u2ceXTV1bXH997n3hBBBjHMlTIoioISxdaxfU9tUdSWtgGx2kHEuuoMTnV4z/qeupZoHYJMIli1dSlPVLqWxgHRtmJtfUqULiQgRZlKAoFABsj9nbP3++Oc3+/ejCQQhGf3B2Qly5tzf/f89tnDd+9fABRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURRFURTlQEKIhLoNew920G0AARBBAEAUABBp95UggoggoIDsd7shGj58+LfOPJOMWbVq1eLFi0VErWEvSO37ErfeemufPn381wKCgCIye9as1Z991sYVxo8ff8opp3jTQUQAAJGnn3mmtLR0vxwaxClTpt5996/zO+UDgog89fRTV//yl/WZSA3iAISAT1d8GkXWWceOrXU2cpkoOuecc9p+O6dPfyzKWBuvEGXs7l3148eP30/XfMopp9TXZ9ixiIiIs846d+WVV+rd3BsD6IDjTEiIgCAgBgkJEKBdYQgRCBEBkRARiIj2W2KCiGPHnm+IQNBfIxkyQCNGjFBrOAAGJCLMQkgEREQAQEAIwI7bZ4QpIERgAAHC/ZjZYoiSRoCDpbMwMCESajr95XsgAEQAAgEBBgBgEEBsd3bOyCDeHwDB/ktpWWDRHxaxRIAg7F2lAMCHH33EmkcfEAPy246E7M80IIigtMOCBIBBCJBjG9yv/O8HH0yaNKm8ooLZOXGZTKa4uPi3v31SreHAVGEAwsw+fnmTtO3MgbwAIATE5MPM/o4lz/7+9yUlJeeff346lXr7nXe++PxzZnU/B8iAEJGAhIWAQICB23v7RUAASABov7ufOJBJZWXl008/rRZw4A1IBBiAAAGBhRFIQNpZRknIb9nbEjZVOBGxkcaY5ElE2Lt3n8JRo7p17yYC9Zn6NZ+tWbFiBTO3YvSx3tR4tebybgDEHj16jB49uudhhyFRFEVrP1/7ycefWGsxXD34FbPfAjRKqjAnSfcv20Oqh4gAhMBtuMgkH02l0qNHn9S//wBERERnbdmqVWVlZeys7AeJtkM8EBCBMCACCfnEtF35KBISITP4OAYALlEUAYjozjvuPPW0UxHBOWG2RPTII4++tfhNQDz55G/efvttY8aMISS/lDihFH300UdPPf3043NmR5Ft9HaDBg2ePr04Ly/POeesBURD5t777l26dGmzlzds2LDb77izaPyP0pRGQkBgy4CwYeOGZ5555oFp02rr6sZ8d8w1114DInl5nZw4dmxSqcmXT9q4cZNfZODAgTNmzEin0845ADDGRFF04003ripb1fyNSaWeffbZQw/tQmSiKPL78Pobrxc/WtySsZ08evTlkydfeOGFvQp6MYsxBAjMIsLr1617taTk0Uce+cfatQeX5o6IK1Z8KkGSC3+ttWeddVbbV5gxc6Y4Dj8uIk4ymcyEWEg0xrz00ksiYiNrI+ucWGsvvfRSALj22murqqpsFCWSoFgnIs6JOLbWvvDCC8aYRu94YmGhtTZZ0F9wUVFRM3fR0A1TpmzZstW/3r+F/xu+da60dFnv3r0nX365tZadOOustdY6a+3QoUOSpUaOGFm/u56dExEbORvZTBSdesqpLW1LXl5edXW1iHhtVljEybx587A5raFb167PP/fcrl27shfpXHZPwpdSVVV1yy23YIeqFR1Uxid+mUDiiNQ+MQkEAEIV1lSKRAAHhERBbIJUyvzq1l/95jcPde/e3VAq/JwhQGJgAAZCY8y474+bOXMmNYwd/orFARGalGlJNUDEX9/93w8+8EBBweHevQEAIRESGUq844jjRi5cuLBTfj4iIgEgGDQYigtpFDRFgJlNipAMsLRSLBARIjIDIpgUAYJj59g1/Ym+ffq+/c4fx4+f0CmvEzsGBkDw28SOCSjcZIauh3a99557582f16VLl4OqCgvxCwT2MsaKBAmSyZuCNExBUJCBicjnScBw9lnnXPzjixENOyGDABAqwfgPsxekcNJlk958442FCxdKnG2JiLAIcbLLTdOLFNGtt91+8803IxofGUN2TwAMwuAtih0j4WmnndavXz8QYMf+FBGQc04aHpLc8pIIHO7hUAkLCHtjTYTZRjszaNCgF198acTIkV56FSfe+HyjJrnDwuK/JUM/++nPehX0Kioqqq+vPyg8EAD4kycg3nnsVRVOwMDIEEwIMD704gt7pDjVRiS8+OKLjTFEICA2slEUMXOSNTODz8XJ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"><span>Unique</span></header><button id="new">New chat</button><nav aria-label="Conversations"></nav></aside><section><h1></h1><div id="model-picker">
+<label for="model-query">Find a Hugging Face model</label>
+<div class="model-search"><input type="search" id="model-query" maxlength="120" placeholder="Search browser-ready models"><button id="model-search" type="button">Search</button></div>
+<label for="model-select">Browser model</label>
+<div class="model-select"><select id="model-select"><option value="">Choose a model</option></select><button id="model-load" type="button" disabled>Download &amp; load</button></div>
+<span id="model-status" role="status">Choose a model to start. Nothing downloads automatically.</span>
+</div><div id="log" role="log"></div><footer><button id="retry">Retry</button><button id="clear">Clear chat</button><span id="status" role="status"></span></footer><form><textarea rows="2" aria-label="Message" placeholder="Message Unique…"></textarea><button id="send" type="submit">Send</button></form></section></main>
+<script type="module">
+const title = "UniqueChat";
+const starterModels = ["onnx-community/SmolLM2-135M-ONNX", "onnx-community/SmolLM2-360M-ONNX"];
+const modelId = /^[A-Za-z0-9][A-Za-z0-9._-]*\/[A-Za-z0-9][A-Za-z0-9._-]*$/;
+const hub = "https://huggingface.co";
+const $=s=>document.querySelector(s), log=$("#log"), prompt=$("textarea"), status=$("#status");
+const chats=[[]];let current=0,busy=false,model,loadedId="",searchId=0,searchResults=[];
+document.title=title;
+const picker = $("#model-select"), loadButton = $("#model-load"), modelStatus = $("#model-status");
+function syncPicker() {
+ const selected = picker.value;
+ picker.replaceChildren(new Option("Choose a model", ""));
+ picker.append(...[...new Set([...starterModels, ...searchResults, ...(selected ? [selected] : [])])].map(id=>new Option(id,id)));
+ picker.value=selected;
+ loadButton.disabled=busy||!selected||selected===loadedId;
+}
+async function searchModels() {
+ const id=++searchId, query=$("#model-query").value.trim();
+ const params=new URLSearchParams({pipeline_tag:"text-generation",filter:"onnx",sort:"downloads",direction:"-1",limit:"60"});
+ if(query)params.set("search",query);
+ for(const key of ["gated","tags","private","disabled"])params.append("expand",key);
+ modelStatus.textContent="Searching Hugging Face…";
+ try{
+  const r=await fetch(hub+"/api/models?"+params,{credentials:"omit",signal:AbortSignal.timeout(10000)});
+  if(!r.ok)throw Error("Catalog unavailable.");
+  const items=await r.json();
+  if(id!==searchId)return;
+  searchResults=items.filter(m=>modelId.test(m.id)&&m.gated===false&&!m.private&&!m.disabled&&(m.tags||[]).includes("conversational")).slice(0,30).map(m=>m.id);
+  syncPicker();
+  modelStatus.textContent=searchResults.length?`${searchResults.length} candidates. The app checks q4 files before download.`:"No browser candidates found. Try a different search.";
+ }catch(e){if(id===searchId)modelStatus.textContent="Could not search Hugging Face. Try again or pick a starter model."}
+}
+picker.onchange=()=>{++searchId;syncPicker();modelStatus.textContent=picker.value===loadedId&&loadedId?"Loaded in this browser.":"Nothing downloads until you click Download & load.";};
+$("#model-search").onclick=searchModels;
+$("#model-query").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();searchModels()}};
+loadButton.onclick=async()=>{
+ const selected=picker.value;
+ if(busy||!modelId.test(selected)||selected===loadedId)return;
+ ++searchId; busy=true;draw();modelStatus.textContent="Checking browser-compatible model files…";
+ try{
+  const r=await fetch(hub+"/api/models/"+selected+"?expand=siblings&expand=gated",{credentials:"omit",signal:AbortSignal.timeout(10000)});
+  if(!r.ok)throw Error("Could not check the model on Hugging Face.");
+  const info=await r.json();
+  const files=new Set((info.siblings||[]).map(f=>f.rfilename));
+  if(info.gated!==false||!files.has("onnx/model_q4.onnx"))
+   throw Error("This model does not have public q4 weights for this browser demo. Choose another model.");
+  modelStatus.textContent="Downloading model files… Keep this tab open.";
+  const {pipeline,env}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2");
+  env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;
+  if(model) {await model.dispose();model=null;loadedId="";}
+  model=await pipeline("text-generation",selected,{device:"wasm",dtype:"q4",progress_callback:p=>{
+    if(p.status==="progress"&&Number.isFinite(p.progress))modelStatus.textContent="Downloading model files… "+Math.round(p.progress)+"% of current file";
+  }});
+  loadedId=selected; status.textContent="";modelStatus.textContent="Ready · "+selected; prompt.focus();
+ }catch(e){modelStatus.textContent=e.message||"The model could not load. Try a smaller model."}
+ finally{busy=false;draw()}
+};
+function label(messages){return messages[0]?.content.slice(0,48)||"New conversation"}
+function draw(){
+ const messages=chats[current]; $("h1").textContent=messages.length?label(messages):title;
+ log.replaceChildren();for(const m of messages){const row=document.createElement("div");row.className="msg "+m.role;row.textContent=m.content;log.append(row)}
+ log.scrollTop=log.scrollHeight;$("nav").replaceChildren();
+ chats.forEach((c,i)=>{const b=document.createElement("button");b.textContent=label(c);b.disabled=busy;b.className=i===current?"selected":"";b.onclick=()=>{current=i;prompt.value="";status.textContent="";draw()};$("nav").prepend(b)});
+ for(const id of ["#new","#send","#retry","#clear"])$(id).disabled=busy||((id==="#send"||id==="#retry")&&!model)||((id==="#retry"||id==="#clear")&&!messages.length);
+ prompt.disabled=busy||!model;picker.disabled=busy;$("#model-search").disabled=busy;syncPicker();
+}
+async function answer(history,text,update){
+ status.textContent="Generating…";
+ const {TextStreamer}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2");
+ const streamer=new TextStreamer(model.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:update});
+ await model([...history,{role:"user",content:text}],{max_new_tokens:128,do_sample:false,streamer});
+}
+async function respond(retry){
+ if(busy||!model)return;const messages=chats[current],before=messages.slice(),text=retry?messages.at(-2)?.content:prompt.value.trim();if(!text)return;
+ const prior=retry?messages.slice(0,-2):messages.slice();messages.splice(0,messages.length,...prior,{role:"user",content:text},{role:"assistant",content:""});
+ busy=true;status.textContent="Generating…";draw();
+ try{await answer(prior,text,chunk=>{messages.at(-1).content+=chunk;log.lastChild.textContent=messages.at(-1).content;log.scrollTop=log.scrollHeight});if(!messages.at(-1).content.trim())throw Error("Empty reply. Please try again.");if(!retry)prompt.value="";status.textContent=""}
+ catch(e){messages.splice(0,messages.length,...before);status.textContent=e.message}
+ finally{busy=false;draw();prompt.focus()}
+}
+$("form").onsubmit=e=>{e.preventDefault();respond(false)};prompt.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();respond(false)}};
+$("#new").onclick=()=>{if(chats[current].length){current=chats.push([])-1;prompt.value="";status.textContent="";draw()}};
+$("#clear").onclick=()=>{chats[current]=[];prompt.value="";status.textContent="";draw()};$("#retry").onclick=()=>respond(true);draw();
+</script></body></html>

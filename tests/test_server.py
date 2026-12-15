@@ -36,6 +36,25 @@ class LocalHTTP(unittest.TestCase):
             factory.assert_called_once_with("a/b", cached=True)
             self.assertEqual(self.session.state["phase"], "error")
 
+    def test_catalog_never_queries_hub_offline(self):
+        req = Request(self.origin + "/api/models", data=b"{}",
+                      headers={"X-Uniquechat": self.session.token})
+        with patch("uniquechat.server.search_models") as search:
+            with self.assertRaises(HTTPError) as raised:
+                urlopen(req)
+            self.assertEqual(raised.exception.code, 400)
+            search.assert_not_called()
+
+    def test_catalog_search_does_not_load(self):
+        self.session.offline = False
+        req = Request(self.origin + "/api/models", data=b'{"query":"smol","kind":"text"}',
+                      headers={"X-Uniquechat": self.session.token})
+        with patch("uniquechat.server.search_models", return_value=[{"id": "a/b"}]) as search:
+            with urlopen(req) as reply:
+                self.assertEqual(json.load(reply), {"models": [{"id": "a/b"}]})
+            search.assert_called_once_with("smol", "text")
+            self.assertEqual(self.session.state["phase"], "idle")
+
     def test_chat_route(self):
         class Fixture:
             vision = False

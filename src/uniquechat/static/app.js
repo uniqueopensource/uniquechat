@@ -67,10 +67,71 @@ function render() {
   }
   list.scrollTop = list.scrollHeight;
 }
+let modelInfo = new Map(), cached = new Set(), results = [];
+let searchRequest = 0;
+
+function chosenModel() {
+  return el("manual").value.trim() || el("model").value;
+}
 function updateDetails() {
-  const selected = el("model").value.trim();
-  el("details").textContent = selected === config.models[0] ? "Text and documents · about 270 MB"
-    : selected === config.models[1] ? "Text, documents and images · about 510 MB" : "Compatible Hugging Face chat model";
+  const selected = chosenModel();
+  const info = modelInfo.get(selected);
+  el("model").required = !el("manual").value.trim();
+  el("load-model").disabled = !selected;
+  el("load-model").textContent = config.offline || cached.has(selected) ? "Load model" : "Download & load model";
+  const bits = [];
+  if (selected) {
+    if (info?.detail) bits.push(info.detail);
+    else if (info) {
+      bits.push(info.kind === "vision" ? "Text and images" : "Text chat");
+      if (info.parameters) bits.push(new Intl.NumberFormat(undefined, {notation:"compact", maximumFractionDigits:1}).format(info.parameters) + " parameters");
+    }
+    if (info?.license) bits.push("License: " + info.license);
+    if (cached.has(selected)) bits.push("Found in local cache");
+    else if (!config.offline) bits.push("No hosted inference fee; model license and hardware requirements vary.");
+  }
+  el("details").textContent = bits.join(" · ");
+}
+function modelOptions() {
+  const select = el("model");
+  const selected = select.value;
+  const first = new Option("Select a model", "");
+  select.replaceChildren(first);
+  modelInfo = new Map();
+  const add = (heading, entries) => {
+    const group = document.createElement("optgroup"); group.label = heading;
+    for (const item of entries) {
+      if (modelInfo.has(item.id)) continue;
+      modelInfo.set(item.id, item);
+      group.append(new Option(item.id, item.id));
+    }
+    if (group.children.length) select.append(group);
+  };
+  if (!config.offline) add("Hugging Face results", results);
+  add("Local cache", [...cached].map(id => ({id})));
+  if (!config.offline) add("Starter models", config.models.map((id, index) => ({
+    id, detail:index === 0 ? "Text and documents · about 270 MB" : "Text, documents and images · about 510 MB",
+    license:"apache-2.0"
+  })));
+  if (modelInfo.has(selected)) select.value = selected;
+  updateDetails();
+}
+async function searchCatalog() {
+  const request = ++searchRequest;
+  const query = el("query").value.trim();
+  results = []; modelOptions();
+  el("catalog-status").textContent = "Searching Hugging Face…";
+  try {
+    const value = await api("models", {query, kind:el("kind").value});
+    if (request !== searchRequest) return;
+    results = value.models;
+    modelOptions();
+    el("catalog-status").textContent = results.length
+      ? `${results.length} ${results.length === 1 ? "result" : "results"}. Choose a model below, or narrow the search.`
+      : "No compatible candidates found. Try another name or model type.";
+  } catch (error) {
+    if (request === searchRequest) el("catalog-status").textContent = error.message;
+  }
 }
 function chips() {
   el("chips").replaceChildren(...pending.map((f,i) => button(f.name + " ×", () => {
@@ -94,6 +155,7 @@ async function load(repo, previous) {
       if (state.phase !== "ready" || state.model !== repo) throw Error(state.message);
     }
     current = previous || {id:crypto.randomUUID(), model:repo, turns:[], title:"New chat", time:Date.now()};
+    cached.add(repo); modelOptions();
     el("modelName").textContent = repo.split("/").pop();
     el("file").accept = textTypes + (state.vision ? "," + imageTypes : "");
     el("types").textContent = state.vision ? "Images and text files" : "Text files";
@@ -110,12 +172,18 @@ function encodeFile(file) {
     reader.readAsDataURL(file);
   });
 }
-el("pick").onsubmit = e => { e.preventDefault(); load(el("model").value.trim()); };
-el("model").oninput = updateDetails;
+el("pick").onsubmit = e => { e.preventDefault(); if (chosenModel()) load(chosenModel()); };
+el("model").onchange = () => { el("manual").value = ""; updateDetails(); };
+el("manual").oninput = () => { if (el("manual").value.trim()) el("model").value = ""; updateDetails(); };
+el("search").onclick = searchCatalog;
+el("kind").onchange = searchCatalog;
+el("query").onkeydown = e => {
+  if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); searchCatalog(); }
+};
 el("new").onclick = () => {
   if (busy) return;
   current = null; pending = []; notice(); show("picker");
-  el("modelName").textContent = "Model picker"; sidebar();
+  el("modelName").textContent = "Model picker"; el("manual").value = ""; el("model").value = ""; updateDetails(); sidebar();
   if (innerWidth <= 700) el("side").hidden = true;
 };
 el("menu").onclick = () => el("side").hidden = !el("side").hidden;
@@ -161,10 +229,9 @@ async function init() {
   config = await api("config");
   try { database = await openHistory(); await sidebar(); }
   catch { notice("Browser history storage is unavailable."); }
-  for (const model of config.models) {
-    const option = document.createElement("option"); option.value = model; el("models").append(option);
-  }
-  el("model").value = config.initial || config.models[0]; updateDetails();
+  el("discover").hidden = config.offline;
+  modelOptions();
+  api("cached", {}).then(value => { cached = new Set(value.models); modelOptions(); }).catch(() => {});
   if (config.initial) await load(config.initial);
 }
 init().catch(err => notice(err.message));

@@ -8,7 +8,7 @@
 
 [Share feedback on the browser demo](https://huggingface.co/spaces/unique50101/UniqueChat/discussions/1), especially on first model load.
 
-Press Enter to send. The full-page composer supports Shift+Enter for a new line. The public Space runs the starter model in each visitor's browser. Duplicate the Space and choose Private for restricted access. In the notebook, use `%pip -q install --upgrade unique-interface` to get the compact chat interface.
+Press Enter to send. The full-page composer supports Shift+Enter for a new line. The hosted demo runs in each visitor's browser. Its updated model-picker source is in [demo/huggingface](demo/huggingface). The hosted Space is deployed separately. Duplicate the Space and choose Private for restricted access. In the notebook, use `%pip -q install --upgrade unique-interface` to get the compact chat interface.
 
 ## Run the notebook
 
@@ -41,7 +41,7 @@ from uniquechat import launch
 launch()
 ```
 
-Select a model and click **Load model**. The first load needs internet for any missing files and can take several minutes. The chat opens when the model is ready. Type a question, or use the **+** button and then send your prompt. Choose **＋ New chat** to start again or switch models. Previous chats appear in the sidebar, saved with their attachments in this browser on this device. Stop the local server with Ctrl+C.
+No model is selected by default. Search Hugging Face by model name or publisher, filter for text or image chat, and select a result or starter in the dropdown. Click **Download & load model** to start; models already in the local cache can be loaded directly. The catalog shows public, non-gated candidates; the loader checks compatibility and chat-template support. Model licenses and memory requirements vary. The first load needs internet for any missing files and can take several minutes. The chat opens when the model is ready. Type a question, or use the **+** button and then send your prompt. Choose **＋ New chat** to start again or switch models. Previous chats appear in the sidebar, saved with their attachments in this browser on this device. Stop the local server with Ctrl+C.
 
 | Starter model | Inputs | Approximate weight download |
 | --- | --- | --- |
@@ -59,7 +59,7 @@ from uniquechat import launch
 launch(offline=True)
 ```
 
-Choose your downloaded model. Offline mode loads model files from the cache and reports missing files. Chat generation runs on your CPU or available CUDA GPU. Prompts and attachments are processed on your computer. The browser connects to a loopback server. The first package installation and model download require internet unless their files have already been supplied locally.
+Choose your downloaded model from **Local cache**, or enter its exact ID. Hub search is disabled offline. Offline mode loads model files from the cache and reports missing files. Chat generation runs on your CPU or available CUDA GPU. Prompts and attachments are processed on your computer. The browser connects to a loopback server. The first package installation and model download require internet unless their files have already been supplied locally.
 
 ## Skip the picker
 
