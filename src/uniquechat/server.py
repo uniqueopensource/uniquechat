@@ -9,6 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib.resources import files
 from pathlib import Path
 
+from .catalog import cached_models, search_models
 from .engine import Engine, TEXT, VISION, read_turn
 
 MAX_BODY = 36 * 1024**2
@@ -136,6 +137,16 @@ def handler(session):
                 if not 0 < size <= MAX_BODY:
                     return self.send_json(413, {"error": "Conversation too large. Start a new chat."})
                 data = json.loads(self.rfile.read(size))
+                if self.path == "/api/cached":
+                    return self.send_json(200, {"models": cached_models()})
+                if self.path == "/api/models":
+                    if session.offline:
+                        return self.send_json(400, {"error": "Offline mode: choose a downloaded model."})
+                    try:
+                        results = search_models(data.get("query", ""), data.get("kind", "text"))
+                    except (OSError, TimeoutError):
+                        return self.send_json(502, {"error": "Could not reach Hugging Face. Try again or choose a starter model."})
+                    return self.send_json(200, {"models": results})
                 if self.path == "/api/load":
                     session.load(data["model"])
                     return self.send_json(202, {"accepted": True})
