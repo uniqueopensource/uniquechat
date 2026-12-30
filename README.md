@@ -1,6 +1,6 @@
 # uniquechat
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb) [![Launch Jupyter](https://img.shields.io/badge/Jupyter-launch-F37626?logo=jupyter&logoColor=white)](https://mybinder.org/v2/gh/uniqueopensource/uniquechat/main?urlpath=lab%2Ftree%2FUniqueChat.ipynb) [![Open in VS Code](https://img.shields.io/badge/VS_Code-open-007ACC)](https://vscode.dev/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/uniqueopensource/uniquechat/pkgs/container/uniquechat) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb) [![Launch Jupyter](https://img.shields.io/badge/Jupyter-launch-F37626?logo=jupyter&logoColor=white)](https://mybinder.org/v2/gh/uniqueopensource/uniquechat/main?urlpath=lab%2Ftree%2FUniqueChat.ipynb) [![Open in VS Code](https://img.shields.io/badge/VS_Code-open-007ACC)](https://vscode.dev/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb)
 
 ## Full-page chat and sharing
 
@@ -29,6 +29,14 @@ Choose a Hugging Face model in your browser, attach a file, and chat on your com
 ![Illustrated walkthrough of running the Python script, selecting a model, loading it, and chatting locally](https://raw.githubusercontent.com/uniqueopensource/uniquechat/main/docs/quickstart.gif)
 
 The animation illustrates the interaction with an example reply. An offline copy is included in `docs/quickstart.gif`.
+
+## Run with Docker
+
+Run this command and open `http://127.0.0.1:7860` in Chrome. The named volume keeps downloaded models between runs.
+
+```shell
+docker run --rm -p 127.0.0.1:7860:7860 -v uniquechat-models:/cache ghcr.io/uniqueopensource/uniquechat:0.1.1
+```
 
 ## Run it
 
@@ -73,11 +81,3 @@ From a terminal, use `uniquechat` or `uniquechat --offline HuggingFaceTB/SmolLM2
 ## Maintainer release
 
 In PyPI, register or update the Trusted Publisher for `uniquechat` to use GitHub owner `uniqueopensource`, repository `uniquechat`, workflow `release.yml`, and environment `pypi`. Push a version tag matching the package metadata, such as `v0.1.0`. The workflow builds the wheel and source archive, installs the wheel, generates a reply with both starter models using cached weights, uploads to PyPI, and attaches the distributions to a GitHub Release. Manual workflow runs verify the package without publishing.
-
-## Run the GitHub Packages container
-
-Run this command and open `http://127.0.0.1:7860` in Chrome. The named volume keeps downloaded models between runs.
-
-```shell
-docker run --rm -p 127.0.0.1:7860:7860 -v uniquechat-models:/cache ghcr.io/uniqueopensource/uniquechat:0.1.0
-```
