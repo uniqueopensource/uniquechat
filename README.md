@@ -1,6 +1,6 @@
 # uniquechat
 
-[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://github.com/uniqueopensource/uniquechat/pkgs/container/uniquechat) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb) [![Launch Jupyter](https://img.shields.io/badge/Jupyter-launch-F37626?logo=jupyter&logoColor=white)](https://mybinder.org/v2/gh/uniqueopensource/uniquechat/main?urlpath=lab%2Ftree%2FUniqueChat.ipynb) [![Open in VS Code](https://img.shields.io/badge/VS_Code-open-007ACC)](https://vscode.dev/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb)
+[![Docker pulls](https://img.shields.io/docker/pulls/uniqueoss/uniquechat?logo=docker&logoColor=white&label=docker%20pulls&color=2496ED)](https://hub.docker.com/r/uniqueoss/uniquechat) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb) [![Launch Jupyter](https://img.shields.io/badge/Jupyter-launch-F37626?logo=jupyter&logoColor=white)](https://mybinder.org/v2/gh/uniqueopensource/uniquechat/main?urlpath=lab%2Ftree%2FUniqueChat.ipynb) [![Open in VS Code](https://img.shields.io/badge/VS_Code-open-007ACC)](https://vscode.dev/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb)
 
 ## Full-page chat and sharing
 
@@ -35,7 +35,7 @@ The animation illustrates the interaction with an example reply. An offline copy
 Run this command and open `http://127.0.0.1:7860` in Chrome. The named volume keeps downloaded models between runs.
 
 ```shell
-docker run --rm -p 127.0.0.1:7860:7860 -v uniquechat-models:/cache ghcr.io/uniqueopensource/uniquechat:0.1.1
+docker run --rm -p 127.0.0.1:7860:7860 -v uniquechat-models:/cache uniqueoss/uniquechat:0.1.1
 ```
 
 ## Run it
