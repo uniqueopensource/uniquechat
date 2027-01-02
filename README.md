@@ -125,9 +125,10 @@ From a terminal, use `uniquechat` or `uniquechat --offline HuggingFaceTB/SmolLM2
 In PyPI, register or update the Trusted Publisher for `uniquechat` to use GitHub owner `uniqueopensource`, repository `uniquechat`, workflow `release.yml`, and environment `pypi`. Push a version tag matching the package metadata, such as `v0.1.0`. The workflow builds the wheel and source archive, installs the wheel, generates a reply with both starter models using cached weights, uploads to PyPI, and attaches the distributions to a GitHub Release. Manual workflow runs verify the package without publishing.
 
 <!-- CONTRIBUTORS:START -->
-<h2>Contributors <a href="https://github.com/uniqueopensource/uniquechat/graphs/contributors"><img src="https://raw.githubusercontent.com/uniqueopensource/uniquechat/main/.github/contributors/count.svg" alt="2" height="20" align="top"/></a></h2>
+<h2>Contributors <a href="https://github.com/uniqueopensource/uniquechat/graphs/contributors"><img src="https://raw.githubusercontent.com/uniqueopensource/uniquechat/main/.github/contributors/count.svg" alt="3" height="20" align="top"/></a></h2>
 <p>
   <a href="https://github.com/KPhanindraReddy" title="KPhanindraReddy"><img src="https://raw.githubusercontent.com/uniqueopensource/uniquechat/main/.github/contributors/kphanindrareddy.svg" width="40" height="40" alt="KPhanindraReddy"/></a>
+  <a href="https://github.com/claude" title="claude"><img src="https://raw.githubusercontent.com/uniqueopensource/uniquechat/main/.github/contributors/claude.svg" width="40" height="40" alt="claude"/></a>
   <a href="https://github.com/durgeshmatam" title="durgeshmatam"><img src="https://raw.githubusercontent.com/uniqueopensource/uniquechat/main/.github/contributors/durgeshmatam.svg" width="40" height="40" alt="durgeshmatam"/></a>
 </p>
 <!-- CONTRIBUTORS:END -->
