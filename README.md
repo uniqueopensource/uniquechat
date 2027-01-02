@@ -13,7 +13,6 @@ Attach images and text files, and work offline after the first download.
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb)
 [![Launch Jupyter](https://img.shields.io/badge/Jupyter-launch-F37626?logo=jupyter&logoColor=white)](https://mybinder.org/v2/gh/uniqueopensource/uniquechat/main?urlpath=lab%2Ftree%2FUniqueChat.ipynb)
 [![Open in VS Code](https://img.shields.io/badge/VS_Code-open-007ACC)](https://vscode.dev/github/uniqueopensource/uniquechat/blob/main/UniqueChat.ipynb)
-[![GitHub stars](https://img.shields.io/github/stars/uniqueopensource/uniquechat?logo=github&label=stars&color=F5B301)](https://github.com/uniqueopensource/uniquechat/stargazers)
 [![License](https://img.shields.io/badge/license-MIT-2EA44F)](LICENSE)
 
 </div>
